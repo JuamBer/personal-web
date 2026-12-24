@@ -1,0 +1,178 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import LanguageMenu from '../components/LanguageMenu.astro';
+import photo from '../assets/juan.jpg';
+import BloomBoard from '../assets/bloom-board.svg?raw';
+import bloomFitness from '../assets/bloom-fitness.svg?url';
+import { COPY, DEFAULT_LANG, LANGS, type Copy, type Lang } from '../i18n';
+import { SITE, STACK } from '../site';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({
+    params: { lang: lang === DEFAULT_LANG ? undefined : lang },
+    props: { lang },
+  }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t: Copy = COPY[lang];
+const stack = (Object.keys(STACK) as (keyof typeof STACK)[]).map((key) => [t.what[key], STACK[key]]);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: t.jobTitle,
+  url: Astro.site?.href,
+  image: new URL('/og.jpg', Astro.site).href,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.linkedin, SITE.github],
+  address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressCountry: 'ES' },
+  worksFor: [
+    { '@type': 'Organization', name: 'RGS+', url: SITE.rgs },
+    { '@type': 'Organization', name: 'Bloom Board', url: SITE.bloomBoard },
+    { '@type': 'Organization', name: 'Bloom Fitness', url: SITE.bloomFitness },
+  ],
+};
+---
+
+<Base lang={lang} title={t.title} description={t.description}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    {
+      lang === DEFAULT_LANG && (
+        // First visit to the root: go to the browser's language. A choice made in the menu wins.
+        <script is:inline define:vars={{ langs: LANGS, fallback: DEFAULT_LANG }}>
+          (() => {
+            if (/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+            let lang = null;
+            try {
+              lang = localStorage.getItem('lang');
+            } catch {}
+            if (!langs.includes(lang)) {
+              lang = navigator.languages
+                .map((l) => l.toLowerCase().split('-')[0].replace(/^n[bn]$/, 'no'))
+                .find((l) => langs.includes(l));
+              // None of ours: English is the likelier second language.
+              lang ??= 'en';
+            }
+            if (lang !== fallback) location.replace(`/${lang}/${location.hash}`);
+          })();
+        </script>
+      )
+    }
+  </Fragment>
+
+  <LanguageMenu lang={lang} label={t.changeLanguage} />
+
+  <div class="page">
+    <div class="photo">
+      <Picture
+        src={photo}
+        alt={t.photoAlt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 900px) max(42vw, 100vh), 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <main>
+      <header>
+        <h1>{SITE.name}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="links">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={SITE.linkedin}>LinkedIn</a>
+          <a href={SITE.github}>GitHub</a>
+        </p>
+      </header>
+
+      <section>
+        <h2>{t.what.title}</h2>
+        <p>{t.what.body}</p>
+        <dl class="stack">
+          {
+            stack.map(([label, tools]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{tools}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section>
+        <h2>{t.work.title}</h2>
+        <h3><a href={SITE.rgs}>RGS+</a></h3>
+        <p class="role">{t.work.role}</p>
+        <p>{t.work.rgs}</p>
+        <p>
+          {t.work.wahoss.split('WaHoSS')[0]}<a href={SITE.wahoss}>WaHoSS</a>{t.work.wahoss.split('WaHoSS')[1]}
+        </p>
+        <h3 class="before">{t.work.before}</h3>
+        <dl class="rows">
+          <div>
+            <dt><a href={SITE.oscala}>Óscala</a></dt>
+            <dd>{t.work.oscala}</dd>
+          </div>
+          <div>
+            <dt><a href={SITE.odec}>ODEC</a></dt>
+            <dd>{t.work.odec}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>{t.companies.title}</h2>
+        <div class="companies">
+          <a class="company board" href={SITE.bloomBoard}>
+            <span class="logo" set:html={BloomBoard} />
+            <h3>Bloom Board</h3>
+            <p class="role">{t.companies.role}</p>
+            <p>{t.companies.board}</p>
+            <span class="domain">bloomboard.pro</span>
+          </a>
+          <a class="company fitness" href={SITE.bloomFitness}>
+            <span class="logo"><img src={bloomFitness} alt="" width="95" height="61" loading="lazy" /></span>
+            <h3>Bloom Fitness</h3>
+            <p class="role">{t.companies.role}</p>
+            <p>{t.companies.fitness}</p>
+            <span class="domain">bloomfitness.es</span>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2>{t.projects.title}</h2>
+        <dl class="rows">
+          <div>
+            <dt><a href={SITE.naming}>naming-converter</a></dt>
+            <dd>{t.projects.naming}</dd>
+          </div>
+          <div>
+            <dt><a href={SITE.investment} lang="es">Vehículos de inversión</a></dt>
+            <dd>{t.projects.investment}</dd>
+          </div>
+          <div>
+            <dt><a href={SITE.alloys} lang="es">Aleaciones</a></dt>
+            <dd>{t.projects.alloys}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="contact">
+        <h2>{t.contact.title}</h2>
+        <p>{t.contact.body}</p>
+        <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p class="links">
+          <a href={SITE.linkedin}>LinkedIn</a>
+          <a href={SITE.github}>GitHub</a>
+        </p>
+      </section>
+    </main>
+  </div>
+</Base>

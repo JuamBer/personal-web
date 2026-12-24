@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles.css';
+import { DEFAULT_LANG, LANGS, langPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Search engines get the alternates and the page's data only on real pages. */
+  index?: boolean;
+}
+const { lang, title, description, index = true } = Astro.props;
+const url = (l: Lang) => new URL(langPath(l), Astro.site).href;
+const image = new URL('/og.jpg', Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#dfe8ef" />
+    {description && <meta name="description" content={description} />}
+    {
+      index ? (
+        <>
+          <link rel="canonical" href={url(lang)} />
+          {LANGS.map((l) => (
+            <link rel="alternate" hreflang={l} href={url(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={url(DEFAULT_LANG)} />
+          <link rel="sitemap" href="/sitemap-index.xml" />
+          <meta property="og:type" content="profile" />
+          <meta property="og:url" content={url(lang)} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={image} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body><slot /></body>
+</html>

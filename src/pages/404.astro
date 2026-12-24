@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { COPY } from '../i18n';
+---
+
+<Base lang="es" title={COPY.es.notFound.title} index={false}>
+  <main class="not-found">
+    <h1>{COPY.es.notFound.title}</h1>
+    <p><a href="/">{COPY.es.notFound.link}</a></p>
+    <p lang="en">{COPY.en.notFound.title}. <a href="/en/">{COPY.en.notFound.link}</a></p>
+  </main>
+</Base>

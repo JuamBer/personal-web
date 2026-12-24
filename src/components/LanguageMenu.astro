@@ -1,0 +1,48 @@
+---
+import { LANGS, LANG_NAMES, langPath, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  label: string;
+}
+const { lang, label } = Astro.props;
+---
+
+<details class="lang">
+  <summary aria-label={`${label}: ${LANG_NAMES[lang]}`}>
+    {LANG_NAMES[lang]}
+    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+    </svg>
+  </summary>
+  <ul>
+    {
+      LANGS.map((l) => (
+        <li>
+          <a href={langPath(l)} lang={l} hreflang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>
+            {LANG_NAMES[l]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.lang')!;
+  menu.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLElement>('[data-lang]');
+    if (!link) return;
+    // Remembered so the root page stops guessing from the browser's language.
+    try {
+      localStorage.setItem('lang', link.dataset.lang!);
+    } catch {}
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>
