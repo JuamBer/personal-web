@@ -25,4 +25,6 @@ Spanish is at `/` and the others at `/<language>/`. A first visit to `/` goes to
 
 ## Publishing
 
-`.github/workflows/deploy.yml` builds and publishes on every push to `master` or `main`. The repository needs **Settings → Pages → Source: GitHub Actions**, with `juamber.com` as custom domain.
+`.github/workflows/deploy.yml` builds the site on every push to `master` and puts the result in the `gh-pages` branch, which GitHub Pages serves at `juamber.com`. Don't edit `gh-pages` by hand: each deploy replaces it. `public/.nojekyll` must stay, or Pages leaves out the `_astro` folder with the styles and images.
+
+The previous Angular site is in the `angular-legacy` branch.
