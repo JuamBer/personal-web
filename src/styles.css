@@ -99,6 +99,46 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+.places {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: var(--soft);
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.places svg {
+  flex: none;
+  margin-top: 0.3125rem;
+  color: var(--flower);
+}
+
+/* Each place has a dot in its left padding. The first one on every line is cut off. */
+.places ul {
+  --gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--gap));
+  clip-path: inset(0 0 0 var(--gap));
+  list-style: none;
+}
+
+.places li {
+  position: relative;
+  padding-left: var(--gap);
+  white-space: nowrap;
+}
+
+.places li::before {
+  content: '·';
+  content: '·' / '';
+  position: absolute;
+  left: 0;
+  width: var(--gap);
+  text-align: center;
+}
+
 .lead {
   margin-top: 1.5rem;
   font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);

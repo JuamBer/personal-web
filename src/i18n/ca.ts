@@ -7,7 +7,9 @@ export default {
   jobTitle: 'Desenvolupador full-stack',
   photoAlt: 'Juan Sáez García somrient en un carrer de façanes clares',
   changeLanguage: 'Canviar d’idioma',
-  lead: 'Detecte què necessita un negoci i construïsc el programari que ho resol, de principi a fi. Soc desenvolupador full-stack en RGS+, des de València, i cofundador de Bloom Board i Bloom Fitness.',
+  location: 'Ubicació',
+  places: ['València, Espanya', 'Lausanne, Suïssa'],
+  lead: 'Detecte què necessita un negoci i construïsc el programari que ho resol, de principi a fi. Soc desenvolupador full-stack en RGS+ i cofundador de Bloom Board i Bloom Fitness.',
   what: {
     title: 'Què faig',
     body: 'Tindre dues empreses m’ha ensenyat a veure els problemes des de dins: què fa perdre temps, què val la pena pagar i què sobra. Per això, abans d’escriure codi, busque què fa falta de veritat i quina és la millor manera de resoldre-ho.',
@@ -32,8 +34,8 @@ export default {
   companies: {
     title: 'Les meues empreses',
     role: 'Cofundador',
-    board: 'Programari per a planificar entrenaments, per a centres, entrenadors i qui entrena pel seu compte. Porte tot el desenvolupament: web, API, infraestructura i app mòbil.',
-    fitness: 'Centre d’entrenament, fisioteràpia i nutrició a Mislata, al costat de València. Ací es prova cada novetat de Bloom Board abans que arribe a ningú més.',
+    board: 'Programari per a planificar entrenaments, per a centres, entrenadors i qui entrena pel seu compte.',
+    fitness: 'Centre d’entrenament, fisioteràpia i nutrició a Mislata, al costat de València. Bloom Board va nàixer ací.',
   },
   notFound: { title: 'Esta pàgina no existeix', link: 'Anar a l’inici' },
 } satisfies Copy;

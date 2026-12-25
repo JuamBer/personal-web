@@ -6,6 +6,9 @@ export interface Copy {
   jobTitle: string;
   photoAlt: string;
   changeLanguage: string;
+  /** Names the list of places for screen readers. */
+  location: string;
+  places: string[];
   lead: string;
   what: {
     title: string;
