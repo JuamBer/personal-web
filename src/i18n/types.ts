@@ -10,7 +10,6 @@ export interface Copy {
   what: {
     title: string;
     body: string;
-    story: string;
     /** Introduces the rows below. */
     endToEnd: string;
     web: Row;
@@ -22,7 +21,8 @@ export interface Copy {
   };
   work: {
     title: string;
-    role: string;
+    netherlands: string;
+    valencia: string;
     /** Goes before a year: "since 2023". */
     since: string;
     rgs: string;

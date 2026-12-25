@@ -25,7 +25,7 @@ const t: Copy = COPY[lang];
 const { what, work, companies } = t;
 // Keeps "full-stack" on one line.
 const lead = t.lead.replace(/full-stack/i, '<span class="nowrap">$&</span>');
-const since = (year: number) => `${work.role}, ${work.since} ${year}`;
+const since = (place: string, year: number) => `${place}, ${work.since} ${year}`;
 
 const person = {
   '@context': 'https://schema.org',
@@ -100,30 +100,12 @@ const person = {
       </header>
 
       <section>
-        <h2>{what.title}</h2>
-        <p>{what.body}</p>
-        <p>{what.story}</p>
-        <p class="intro">{what.endToEnd}</p>
-        <dl class="rows">
-          {
-            [what.web, what.backend, what.infra, what.mobile, what.ai].map(([name, text]) => (
-              <div>
-                <dt>{name}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <p class="tech">{what.tech}: {TECH}.</p>
-      </section>
-
-      <section>
         <h2>{work.title}</h2>
         <div class="companies">
           <CompanyCard
             name="RGS+"
             href={SITE.rgs}
-            role={since(2023)}
+            detail={since(work.netherlands, 2023)}
             text={work.rgs}
             logo={rgsLogo}
             logoHeight={64}
@@ -133,7 +115,7 @@ const person = {
           <CompanyCard
             name="WaHoSS"
             href={SITE.wahoss}
-            role={since(2025)}
+            detail={since(work.netherlands, 2025)}
             text={work.wahoss}
             logo={wahossLogo}
             logoHeight={52}
@@ -144,7 +126,7 @@ const person = {
           <CompanyCard
             name="Óscala"
             href={SITE.oscala}
-            role={since(2023)}
+            detail={since(work.valencia, 2023)}
             text={work.oscala}
             logo={oscalaLogo}
             logoHeight={44}
@@ -154,7 +136,7 @@ const person = {
           <CompanyCard
             name="ODEC"
             href={SITE.odec}
-            role={`${work.role}, 2022–2023`}
+            detail={`${work.valencia}, 2022–2023`}
             text={work.odec}
             logo={odecLogo}
             logoHeight={52}
@@ -170,7 +152,7 @@ const person = {
           <CompanyCard
             name="Bloom Board"
             href={SITE.bloomBoard}
-            role={companies.role}
+            detail={companies.role}
             text={companies.board}
             logo={bloomBoardLogo}
             logoHeight={44}
@@ -180,7 +162,7 @@ const person = {
           <CompanyCard
             name="Bloom Fitness"
             href={SITE.bloomFitness}
-            role={companies.role}
+            detail={companies.role}
             text={companies.fitness}
             logo={bloomFitnessLogo}
             logoHeight={64}
@@ -188,6 +170,23 @@ const person = {
             accent="#ff5a2c"
           />
         </div>
+      </section>
+
+      <section>
+        <h2>{what.title}</h2>
+        <p>{what.body}</p>
+        <p class="intro">{what.endToEnd}</p>
+        <dl class="rows">
+          {
+            [what.web, what.backend, what.infra, what.mobile, what.ai].map(([name, text]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="tech">{what.tech}: {TECH}.</p>
       </section>
     </main>
   </div>

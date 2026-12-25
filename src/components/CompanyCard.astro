@@ -2,7 +2,8 @@
 interface Props {
   name: string;
   href: string;
-  role: string;
+  /** Line under the name: place and dates, or the role. */
+  detail: string;
   text: string;
   /** Logo file, sized so that all of them look equally heavy. */
   logo: string;
@@ -12,14 +13,14 @@ interface Props {
   color?: string;
   accent: string;
 }
-const { name, href, role, text, logo, logoHeight, background, color = '#fff', accent } = Astro.props;
+const { name, href, detail, text, logo, logoHeight, background, color = '#fff', accent } = Astro.props;
 const domain = new URL(href).hostname.replace(/^www\./, '');
 ---
 
 <a class="company" href={href} style={`background:${background};color:${color};--accent:${accent}`}>
   <span class="logo"><img src={logo} alt="" style={`height:${logoHeight}px`} /></span>
   <h3>{name}</h3>
-  <p class="role">{role}</p>
+  <p class="detail">{detail}</p>
   <p>{text}</p>
   <span class="domain">{domain}</span>
 </a>
