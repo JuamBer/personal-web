@@ -9,6 +9,8 @@ npm run build     # type check and build to dist/
 npm run preview   # serve dist/
 ```
 
+The project stays on Astro 6 for now. Astro 7's compiler is an unsigned Windows file, which Smart App Control can block ("Cannot find native binding").
+
 ## Where to change things
 
 | What | File |
