@@ -14,7 +14,9 @@ npm run preview   # serve dist/
 | What | File |
 | --- | --- |
 | Texts | `src/i18n/<language>.ts` |
-| Email, links and tech stack | `src/site.ts` |
+| Email, links and technologies | `src/site.ts` |
+| Work and company cards (colours, logos, dates) | `src/pages/[...lang].astro` |
+| JS logo | `public/favicon.svg`; `favicon-96.png` and `apple-touch-icon.png` are exports of it |
 | Page structure | `src/pages/[...lang].astro` |
 | Colours and layout | `src/styles.css` |
 | Portrait | `src/assets/juan.jpg`, and `public/og.jpg` for link previews (1200×630) |

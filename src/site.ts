@@ -10,14 +10,7 @@ export const SITE = {
   odec: 'https://www.odec.es/',
   bloomBoard: 'https://bloomboard.pro/',
   bloomFitness: 'https://bloomfitness.es/',
-  naming: 'https://www.npmjs.com/package/naming-converter',
-  investment: 'https://juamber.github.io/comparador-vehiculos-inversion/',
-  alloys: 'https://juamber.github.io/aleaciones-vintage-story/',
 } as const;
 
-export const STACK = {
-  frontEnd: 'Angular, React, Astro, TypeScript',
-  backEnd: 'Spring Boot, NestJS, Docker',
-  mobile: 'React Native, Expo',
-  data: 'PostgreSQL, MongoDB',
-} as const;
+export const TECH =
+  'Java, Spring Boot, TypeScript, NestJS, Angular, React, React Native, PostgreSQL, MongoDB, AWS, Docker';

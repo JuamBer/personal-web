@@ -105,6 +105,10 @@ h1 {
   line-height: 1.4;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -147,31 +151,27 @@ section > p + p {
   margin-top: 0.75rem;
 }
 
-.role {
-  color: var(--soft);
-}
-
-section > .role {
-  margin-bottom: 0.75rem;
-}
-
-.before {
-  margin-top: 2.25rem;
-  font-size: 1.0625rem;
-}
-
 /* Name on the left, what it is on the right. */
-.stack,
 .rows {
   margin-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
 
-.before + .rows {
+section > .intro {
+  margin-top: 2rem;
+  font-weight: 560;
+}
+
+.intro + .rows {
   margin-top: 0.75rem;
 }
 
-.stack > div,
+section > .tech {
+  margin-top: 1rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
 .rows > div {
   display: grid;
   gap: 0.125rem 1.5rem;
@@ -184,7 +184,6 @@ dt {
 }
 
 @media (min-width: 560px) {
-  .stack > div,
   .rows > div {
     grid-template-columns: 10.5rem 1fr;
   }
@@ -193,7 +192,7 @@ dt {
 /* Each company keeps its own colours. */
 .companies {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1rem;
 }
 
@@ -201,26 +200,12 @@ dt {
   display: flex;
   flex-direction: column;
   padding: 1.75rem;
-  color: #fff;
   text-decoration: none;
-  background: var(--brand);
-}
-
-.company:hover {
-  color: #fff;
 }
 
 .company .role {
   margin-bottom: 0.875rem;
-  color: rgb(255 255 255 / 0.74);
-}
-
-.board {
-  --brand: #020b1c;
-}
-
-.fitness {
-  --brand: #000;
+  opacity: 0.76;
 }
 
 .logo {
@@ -230,45 +215,23 @@ dt {
   margin-bottom: 2.5rem;
 }
 
-.logo svg {
-  width: auto;
-  height: 2.75rem;
-}
-
 .logo img {
-  width: auto;
-  height: 4rem;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left;
 }
 
 .domain {
   margin-top: auto;
   padding-top: 1.5rem;
   font-weight: 560;
-  text-decoration: underline;
+  text-decoration: underline var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.22em;
 }
 
-.board .domain {
-  text-decoration-color: #82d0f7;
-}
-
-.fitness .domain {
-  text-decoration-color: #ff5a2c;
-}
-
 .company:hover .domain {
   text-decoration-thickness: 4px;
-}
-
-.email {
-  display: inline-block;
-  margin-top: 1rem;
-  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
-  font-weight: 620;
-  font-stretch: 108%;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
 }
 
 /* Language menu. Works without JavaScript. */

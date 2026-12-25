@@ -3,10 +3,15 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import LanguageMenu from '../components/LanguageMenu.astro';
 import photo from '../assets/juan.jpg';
-import BloomBoard from '../assets/bloom-board.svg?raw';
-import bloomFitness from '../assets/bloom-fitness.svg?url';
+import CompanyCard from '../components/CompanyCard.astro';
+import rgsLogo from '../assets/rgs.svg?url';
+import wahossLogo from '../assets/wahoss.png?url';
+import oscalaLogo from '../assets/oscala.svg?url';
+import odecLogo from '../assets/odec.svg?url';
+import bloomBoardLogo from '../assets/bloom-board.svg?url';
+import bloomFitnessLogo from '../assets/bloom-fitness.svg?url';
 import { COPY, DEFAULT_LANG, LANGS, type Copy, type Lang } from '../i18n';
-import { SITE, STACK } from '../site';
+import { SITE, TECH } from '../site';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({
@@ -17,7 +22,10 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Lang };
 const t: Copy = COPY[lang];
-const stack = (Object.keys(STACK) as (keyof typeof STACK)[]).map((key) => [t.what[key], STACK[key]]);
+const { what, work, companies } = t;
+// Keeps "full-stack" on one line.
+const lead = t.lead.replace(/full-stack/i, '<span class="nowrap">$&</span>');
+const since = (year: number) => `${work.role}, ${work.since} ${year}`;
 
 const person = {
   '@context': 'https://schema.org',
@@ -30,6 +38,7 @@ const person = {
   sameAs: [SITE.linkedin, SITE.github],
   address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressCountry: 'ES' },
   worksFor: [
+    { '@type': 'Organization', name: 'Óscala', url: SITE.oscala },
     { '@type': 'Organization', name: 'RGS+', url: SITE.rgs },
     { '@type': 'Organization', name: 'Bloom Board', url: SITE.bloomBoard },
     { '@type': 'Organization', name: 'Bloom Fitness', url: SITE.bloomFitness },
@@ -82,7 +91,7 @@ const person = {
     <main>
       <header>
         <h1>{SITE.name}</h1>
-        <p class="lead">{t.lead}</p>
+        <p class="lead" set:html={lead} />
         <p class="links">
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={SITE.linkedin}>LinkedIn</a>
@@ -91,87 +100,94 @@ const person = {
       </header>
 
       <section>
-        <h2>{t.what.title}</h2>
-        <p>{t.what.body}</p>
-        <dl class="stack">
+        <h2>{what.title}</h2>
+        <p>{what.body}</p>
+        <p>{what.story}</p>
+        <p class="intro">{what.endToEnd}</p>
+        <dl class="rows">
           {
-            stack.map(([label, tools]) => (
+            [what.web, what.backend, what.infra, what.mobile, what.ai].map(([name, text]) => (
               <div>
-                <dt>{label}</dt>
-                <dd>{tools}</dd>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
               </div>
             ))
           }
         </dl>
+        <p class="tech">{what.tech}: {TECH}.</p>
       </section>
 
       <section>
-        <h2>{t.work.title}</h2>
-        <h3><a href={SITE.rgs}>RGS+</a></h3>
-        <p class="role">{t.work.role}</p>
-        <p>{t.work.rgs}</p>
-        <p>
-          {t.work.wahoss.split('WaHoSS')[0]}<a href={SITE.wahoss}>WaHoSS</a>{t.work.wahoss.split('WaHoSS')[1]}
-        </p>
-        <h3 class="before">{t.work.before}</h3>
-        <dl class="rows">
-          <div>
-            <dt><a href={SITE.oscala}>Óscala</a></dt>
-            <dd>{t.work.oscala}</dd>
-          </div>
-          <div>
-            <dt><a href={SITE.odec}>ODEC</a></dt>
-            <dd>{t.work.odec}</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section>
-        <h2>{t.companies.title}</h2>
+        <h2>{work.title}</h2>
         <div class="companies">
-          <a class="company board" href={SITE.bloomBoard}>
-            <span class="logo" set:html={BloomBoard} />
-            <h3>Bloom Board</h3>
-            <p class="role">{t.companies.role}</p>
-            <p>{t.companies.board}</p>
-            <span class="domain">bloomboard.pro</span>
-          </a>
-          <a class="company fitness" href={SITE.bloomFitness}>
-            <span class="logo"><img src={bloomFitness} alt="" width="95" height="61" loading="lazy" /></span>
-            <h3>Bloom Fitness</h3>
-            <p class="role">{t.companies.role}</p>
-            <p>{t.companies.fitness}</p>
-            <span class="domain">bloomfitness.es</span>
-          </a>
+          <CompanyCard
+            name="RGS+"
+            href={SITE.rgs}
+            role={since(2023)}
+            text={work.rgs}
+            logo={rgsLogo}
+            logoHeight={64}
+            background="#182234"
+            accent="#a3c5d2"
+          />
+          <CompanyCard
+            name="WaHoSS"
+            href={SITE.wahoss}
+            role={since(2025)}
+            text={work.wahoss}
+            logo={wahossLogo}
+            logoHeight={52}
+            background="#fff"
+            color="#1b1613"
+            accent="#fecb00"
+          />
+          <CompanyCard
+            name="Óscala"
+            href={SITE.oscala}
+            role={since(2023)}
+            text={work.oscala}
+            logo={oscalaLogo}
+            logoHeight={44}
+            background="#26211f"
+            accent="#e8490f"
+          />
+          <CompanyCard
+            name="ODEC"
+            href={SITE.odec}
+            role={`${work.role}, 2022–2023`}
+            text={work.odec}
+            logo={odecLogo}
+            logoHeight={52}
+            background="#003da5"
+            accent="#fff"
+          />
         </div>
       </section>
 
       <section>
-        <h2>{t.projects.title}</h2>
-        <dl class="rows">
-          <div>
-            <dt><a href={SITE.naming}>naming-converter</a></dt>
-            <dd>{t.projects.naming}</dd>
-          </div>
-          <div>
-            <dt><a href={SITE.investment} lang="es">Vehículos de inversión</a></dt>
-            <dd>{t.projects.investment}</dd>
-          </div>
-          <div>
-            <dt><a href={SITE.alloys} lang="es">Aleaciones</a></dt>
-            <dd>{t.projects.alloys}</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="contact">
-        <h2>{t.contact.title}</h2>
-        <p>{t.contact.body}</p>
-        <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <p class="links">
-          <a href={SITE.linkedin}>LinkedIn</a>
-          <a href={SITE.github}>GitHub</a>
-        </p>
+        <h2>{companies.title}</h2>
+        <div class="companies">
+          <CompanyCard
+            name="Bloom Board"
+            href={SITE.bloomBoard}
+            role={companies.role}
+            text={companies.board}
+            logo={bloomBoardLogo}
+            logoHeight={44}
+            background="#020b1c"
+            accent="#82d0f7"
+          />
+          <CompanyCard
+            name="Bloom Fitness"
+            href={SITE.bloomFitness}
+            role={companies.role}
+            text={companies.fitness}
+            logo={bloomFitnessLogo}
+            logoHeight={64}
+            background="#000"
+            accent="#ff5a2c"
+          />
+        </div>
       </section>
     </main>
   </div>

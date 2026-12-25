@@ -10,22 +10,28 @@ export interface Copy {
   what: {
     title: string;
     body: string;
-    frontEnd: string;
-    backEnd: string;
-    mobile: string;
-    data: string;
+    story: string;
+    /** Introduces the rows below. */
+    endToEnd: string;
+    web: Row;
+    backend: Row;
+    infra: Row;
+    mobile: Row;
+    ai: Row;
+    tech: string;
   };
   work: {
     title: string;
     role: string;
+    /** Goes before a year: "since 2023". */
+    since: string;
     rgs: string;
     wahoss: string;
-    before: string;
     oscala: string;
     odec: string;
   };
   companies: { title: string; role: string; board: string; fitness: string };
-  projects: { title: string; naming: string; investment: string; alloys: string };
-  contact: { title: string; body: string };
   notFound: { title: string; link: string };
 }
+
+type Row = [name: string, text: string];
